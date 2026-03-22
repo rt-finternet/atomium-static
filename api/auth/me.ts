@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { verify } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 const JWT_SECRET = process.env.JWT_SECRET || "atomium-portal-secret-key-2026";
 
@@ -26,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(200).json({ user: null });
     }
 
-    const decoded = verify(token, JWT_SECRET) as {
+    const decoded = jwt.verify(token, JWT_SECRET) as {
       email: string;
       name: string | null;
       organization: string | null;

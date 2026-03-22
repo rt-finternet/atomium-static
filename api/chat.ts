@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { verify } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 const JWT_SECRET = process.env.JWT_SECRET || "atomium-portal-secret-key-2026";
 const FORGE_API_URL = process.env.FORGE_API_URL || "";
@@ -48,7 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    verify(token, JWT_SECRET);
+    jwt.verify(token, JWT_SECRET);
   } catch {
     return res.status(401).json({ error: "Invalid session" });
   }
