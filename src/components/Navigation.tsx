@@ -30,6 +30,7 @@ const NAV_ITEMS = [
   { href: "/workflows", label: "Workflows" },
   { href: "/tools", label: "Tools" },
   { href: "/glossary", label: "Glossary" },
+  { href: "/knowledge-centre", label: "Knowledge Centre" },
   { href: "/co-creation", label: "Co-Creation" },
   { href: "/documents", label: "Documents" },
 ];

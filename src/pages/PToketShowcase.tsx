@@ -1,6 +1,7 @@
 import PortalLayout from "@/components/PortalLayout";
 import { Link } from "wouter";
 import { ArrowRight, TrendingUp, Layers, DollarSign, Clock, Users, BarChart3 } from "lucide-react";
+import PToketFlowDiagram from "@/components/PToketFlowDiagram";
 
 const COMPARISON_ROWS = [
   { dimension: "Ownership", etf: "Indirect (fund units)", ptoket: "Direct (underlying tokets)" },
@@ -136,6 +137,18 @@ export default function PToketShowcase() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* P-Toket Flow Diagram */}
+      <section className="py-12">
+        <div className="container max-w-4xl">
+          <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-2 ec-section-header">Split, Merge & Rebalance</h2>
+          <p className="text-muted-foreground font-sans mb-6 text-sm">
+            P-Tokets can be atomically split into their component Base Asset Tokets, merged from individual tokets, 
+            or rebalanced — all in a single transaction at the depository layer. Portfolio integrity is guaranteed by Euroclear, not a fund manager.
+          </p>
+          <PToketFlowDiagram />
         </div>
       </section>
 

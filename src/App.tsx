@@ -23,6 +23,7 @@ const ProofOfValue = lazy(() => import("./pages/ProofOfValue"));
 const AIChat = lazy(() => import("./pages/AIChat"));
 const PToketShowcase = lazy(() => import("./pages/PToketShowcase"));
 const CoCreation = lazy(() => import("./pages/CoCreation"));
+const KnowledgeCentre = lazy(() => import("./pages/KnowledgeCentre"));
 const Login = lazy(() => import("./pages/Login"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 
@@ -86,6 +87,9 @@ function Router() {
         </Route>
         <Route path="/glossary">
           {() => <ProtectedRoute component={Glossary} />}
+        </Route>
+        <Route path="/knowledge-centre">
+          {() => <ProtectedRoute component={KnowledgeCentre} />}
         </Route>
         <Route path="/co-creation">
           {() => <ProtectedRoute component={CoCreation} />}

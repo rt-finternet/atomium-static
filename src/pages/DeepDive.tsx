@@ -4,6 +4,7 @@ import { DEEP_DIVES } from "@shared/content";
 import { ArrowLeft, ArrowRight, Clock, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { deepDiveContent } from "@/lib/deepDiveContent";
+import UnitsThreePlanes from "@/components/UnitsThreePlanes";
 
 export default function DeepDive() {
   const { slug } = useParams<{ slug: string }>();
@@ -59,6 +60,17 @@ export default function DeepDive() {
           <p className="text-lg text-muted-foreground max-w-2xl font-sans">{dd.subtitle}</p>
           <div className="ec-divider mt-6" />
         </div>
+
+        {/* UNITS Protocol: Three Planes Interactive Component */}
+        {slug === "units-protocol" && (
+          <div className="max-w-4xl mb-10">
+            <h2 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2 font-sans">
+              <span className="w-7 h-7 rounded-lg bg-[#CC3333]/10 flex items-center justify-center text-[#CC3333] text-sm font-bold shrink-0">▲</span>
+              The Three-Plane Architecture — Interactive Explorer
+            </h2>
+            <UnitsThreePlanes />
+          </div>
+        )}
 
         {/* Content */}
         <div className="max-w-3xl">

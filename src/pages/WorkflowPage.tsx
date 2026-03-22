@@ -1,9 +1,10 @@
 import { useParams, Link } from "wouter";
 import PortalLayout from "@/components/PortalLayout";
 import { WORKFLOWS } from "@shared/content";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { workflowContent } from "@/lib/workflowContent";
+import WorkflowSimulator from "@/components/WorkflowSimulator";
+import { workflowSimulatorData } from "@/lib/workflowSimulatorData";
 
 export default function WorkflowPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -25,81 +26,47 @@ export default function WorkflowPage() {
     );
   }
 
-  const content = workflowContent[wf.slug];
+  const simData = workflowSimulatorData[wf.slug];
 
   return (
     <PortalLayout>
-      <div className="container py-8 lg:py-12 max-w-4xl">
+      <div className="container py-8 lg:py-12 max-w-5xl">
+        {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6 font-sans">
           <Link href="/workflows">
-            <span className="hover:text-foreground transition-colors">Workflows</span>
+            <span className="hover:text-foreground transition-colors cursor-pointer">Workflows</span>
           </Link>
           <span>/</span>
           <span className="text-foreground">{wf.title}</span>
         </div>
 
+        {/* Header */}
         <div className="mb-8">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="reading-badge bg-primary/10 text-primary font-sans">Interactive Simulation</span>
+            <span className="reading-badge bg-muted text-muted-foreground font-sans">
+              {simData ? simData.steps.length : 0} Steps
+            </span>
+          </div>
           <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-3">{wf.title}</h1>
           <p className="text-lg text-muted-foreground font-sans">{wf.subtitle}</p>
+          {simData && (
+            <p className="text-sm text-muted-foreground font-sans mt-2 italic">{simData.subtitle}</p>
+          )}
           <div className="ec-divider mt-6" />
         </div>
 
-        {content ? (
-          <div className="max-w-3xl">
-            {content.overview && (
-              <p className="text-sm text-muted-foreground leading-relaxed mb-8 font-sans">{content.overview}</p>
-            )}
-
-            <div className="space-y-6">
-              {content.steps.map((step, i) => (
-                <div key={i} className="relative flex gap-4">
-                  {i < content.steps.length - 1 && (
-                    <div className="absolute left-[19px] top-10 bottom-0 w-px bg-border" />
-                  )}
-                  <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0 relative z-10">
-                    <span className="text-white font-bold text-sm font-sans">{i + 1}</span>
-                  </div>
-                  <div className="brand-card p-5 flex-1">
-                    <h3 className="text-base font-semibold text-foreground mb-2 font-sans">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-3 font-sans">{step.description}</p>
-                    {step.details && (
-                      <ul className="space-y-1.5">
-                        {step.details.map((d, j) => (
-                          <li key={j} className="flex items-start gap-2 text-xs text-muted-foreground font-sans">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-primary mt-0.5 shrink-0" />
-                            <span>{d}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {step.participants && (
-                      <div className="flex flex-wrap gap-1.5 mt-3">
-                        {step.participants.map((p, j) => (
-                          <span key={j} className="reading-badge bg-[#CC3333]/10 text-[#CC3333] font-sans">
-                            {p}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {content.outcome && (
-              <div className="brand-card p-6 border-l-4 border-l-[#CC3333] mt-8">
-                <h3 className="text-base font-semibold text-foreground mb-2 font-sans">Outcome</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-sans">{content.outcome}</p>
-              </div>
-            )}
-          </div>
+        {/* Simulator or Fallback */}
+        {simData ? (
+          <WorkflowSimulator key={wf.slug} data={simData} />
         ) : (
-          <div className="brand-card p-8 text-center max-w-3xl">
-            <p className="text-muted-foreground font-sans">Workflow content is being prepared.</p>
+          <div className="brand-card p-8 text-center">
+            <p className="text-muted-foreground font-sans">Workflow simulation is being prepared.</p>
           </div>
         )}
 
-        <div className="flex items-center justify-between mt-12 pt-8 border-t border-border max-w-3xl">
+        {/* Navigation */}
+        <div className="flex items-center justify-between mt-12 pt-8 border-t border-border">
           {prev ? (
             <Link href={`/workflows/${prev.slug}`}>
               <Button variant="ghost" className="gap-2 text-sm font-sans">
