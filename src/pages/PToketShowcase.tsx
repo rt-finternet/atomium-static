@@ -191,7 +191,7 @@ export default function PToketShowcase() {
               <h3 className="font-semibold text-foreground font-sans mb-2">Today</h3>
               <p className="text-sm text-muted-foreground font-sans leading-relaxed">
                 An investor holding one ETF unit generates <strong className="text-foreground">one custody position</strong> for 
-                Euroclear. The fund manager, not the depository, holds the underlying securities.
+                Euroclear. The portfolio manager holds the underlying securities at the depository — but they are consolidated into a single opaque fund position, invisible to the investor.
               </p>
             </div>
             <div className="brand-card p-6 border-2 border-[#CC3333]/20">

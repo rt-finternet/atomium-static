@@ -4,7 +4,7 @@ import { Shield, Layers, Globe, ChevronRight, CheckCircle2, Lock, Zap, Network }
 const PLANES = [
   {
     id: "identity",
-    label: "Identity Plane",
+    label: "Identity & Credential Plane",
     icon: Shield,
     color: "#CC3333",
     bgClass: "bg-[#CC3333]",
@@ -31,7 +31,7 @@ const PLANES = [
   },
   {
     id: "token-state",
-    label: "Token State Plane",
+    label: "Token State & Policy Plane",
     icon: Layers,
     color: "#002FA7",
     bgClass: "bg-[#002FA7]",
@@ -45,6 +45,7 @@ const PLANES = [
       "ISIN is minted as a Base Asset Toket (BAT) with embedded Token Program",
       "Ownership transfers update the BAT's state atomically — no reconciliation needed",
       "Coupon and dividend payments execute automatically via Token Program triggers",
+      "Dependency Pointers enforce conditions: a toket cannot transfer if a referenced credential has expired",
       "P-Tokets (Portfolio Tokets) bundle multiple BATs into a single investor-controlled object",
     ],
     credentials: [
@@ -54,6 +55,33 @@ const PLANES = [
       { id: "UILP", name: "Universal Interop Layer", issuer: "Euroclear", desc: "DvP settlement across CSDs" },
     ],
     metric: { value: "50×", label: "custody positions", sub: "per investor vs 1 today" },
+  },
+  {
+    id: "policy",
+    label: "Policy Enforcement Plane",
+    icon: Lock,
+    color: "#1A7A4A",
+    bgClass: "bg-[#1A7A4A]",
+    lightBg: "bg-[#1A7A4A]/8",
+    borderClass: "border-[#1A7A4A]",
+    tagline: "Programmatic rules, embedded at the token layer",
+    description:
+      "Every toket carries a Token Program: executable code that governs its full lifecycle. Policy enforcement is not an external compliance overlay — it is embedded in the token itself. Transfer conditions, eligibility rules, encumbrances, and jurisdictional constraints are evaluated by UNITS at execution time, not after the fact. Global consensus is explicitly rejected; each tokenPool operates within its own jurisdictional trust domain.",
+    howItWorks: [
+      "Token Manager defines Token Program at token class registration — supply cap, transfer eligibility, hook callbacks",
+      "Pre-hook callbacks are invoked before each transfer; Token Manager may veto based on real-time policy evaluation",
+      "Post-hook callbacks execute after settlement for notification, auditing, and fee settlement via the Usage Ledger",
+      "Dependency Pointers evaluated at transfer time: expired KYC credential, lapsed pledge, or revoked eligibility blocks transfer",
+      "Jurisdictional rule sets are versioned and updatable by competent authorities without changing the token itself",
+      "User-level policies (time locks, recipient whitelists) can only be more restrictive than Token Manager policies — never less",
+    ],
+    credentials: [
+      { id: "TP", name: "Token Program", issuer: "Token Manager", desc: "Pre-hooks, post-hooks, transfer policies" },
+      { id: "DEP", name: "Dependency Pointer", issuer: "UNITS", desc: "Conditional transferability via referenced state" },
+      { id: "JRS", name: "Jurisdictional Rule Set", issuer: "Competent Authority", desc: "Per-jurisdiction transfer constraints" },
+      { id: "UL", name: "Usage Ledger", issuer: "UNITS", desc: "Auditable record of every credential verification" },
+    ],
+    metric: { value: "0", label: "manual compliance steps", sub: "policy is code" },
   },
   {
     id: "interoperability",

@@ -32,7 +32,8 @@ export const deepDiveContent: Record<string, DeepDiveContentItem> = {
           headers: ["Plane", "Function", "Key Components"],
           rows: [
             ["Identity & Credential", "Anchors all participants and assets to verified identities", "LEI integration, 6 Verifiable Credential types (VC-01 through VC-06), Role Registry"],
-            ["Token State", "Manages the lifecycle of all digital securities (tokets)", "Toket issuance, Token Programs, commitment architecture, state management"],
+            ["Token State & Policy", "Manages the lifecycle of all digital securities (tokets) with embedded policy enforcement", "Toket issuance, Token Programs, Dependency Pointers, tokenPool, pre/post-hook callbacks"],
+            ["Policy Enforcement", "Programmatic rules embedded at the token layer — not an external overlay", "Jurisdictional rule sets, Delegation Credentials, Usage Ledger, State Commitments"],
             ["Interoperability", "Enables cross-system settlement and legacy coexistence", "UILP (cross-CSD atomic DvP), Private Ledger Adapter, multi-CBDC corridor"],
           ],
         },
@@ -64,8 +65,36 @@ export const deepDiveContent: Record<string, DeepDiveContentItem> = {
           "UILP (Unified Institutional Liquidity Protocol) enables atomic delivery-versus-payment settlement across different CSDs. When a Belgian government bond held in Euroclear Belgium needs to settle against cash in Euroclear France, UILP ensures both legs complete simultaneously or neither does.",
         ],
       },
+      {
+        title: "Policy Enforcement: Embedded, Not Overlaid",
+        paragraphs: [
+          "A critical design principle of UNITS is that compliance is not an external check applied after a transaction is proposed — it is embedded in the token itself via the Token Program. Every Token Program defines pre-hook callbacks (invoked before a transfer to evaluate eligibility) and post-hook callbacks (invoked after settlement for notification, fee settlement via the Usage Ledger, and audit).",
+          "Dependency Pointers extend this model: a toket can carry a reference to another token or Verifiable Credential whose validity is a precondition for transferability. If a holder's KYC credential expires, their tokets cannot be transferred until the credential is renewed. This creates a continuous, automated compliance state rather than a point-in-time check.",
+        ],
+        highlights: [
+          "Token Programs define transfer eligibility at registration time",
+          "Dependency Pointers enforce conditions: expired credential blocks transfer",
+          "Jurisdictional rule sets are versioned and updatable without changing the token",
+          "Usage Ledger provides auditable record of every credential verification",
+          "User policies can only be more restrictive than Token Manager policies — never less",
+        ],
+      },
+      {
+        title: "Delegation, Accounts, and the Finternet App",
+        paragraphs: [
+          "UNITS introduces a layered account and delegation model. A Finternet Account is the top-level identity and asset container for any participant — individual, institution, application, or agent. The account address is the single identifier; underlying addresses (LEI, bank account) are internal implementation details.",
+          "Authority over a Finternet Account is managed through Delegation Credentials — digitally signed artefacts that grant specific applications or agents the right to act within a defined scope. Critically, delegations can only be narrowed as they pass down the chain, never widened. The Finternet App serves as the reference Controller App: the primary application holding master delegation authority for a user's account. EuroclearWallet is built on this architecture.",
+        ],
+        highlights: [
+          "Finternet Account = single top-level identity container per participant",
+          "Delegation Credentials grant scoped authority to apps and agents",
+          "Delegations can only narrow — never widen — as they pass down the chain",
+          "Controller App (Finternet App / EuroclearWallet) holds master delegation authority",
+          "Multi-device key management and recovery handled at the app layer",
+        ],
+      },
     ],
-    keyTakeaway: "UNITS is not a blockchain. It is an institutional-grade protocol stack that provides the identity, tokenisation, and interoperability layers needed to modernise securities infrastructure while maintaining regulatory compliance and backward compatibility with existing systems.",
+    keyTakeaway: "UNITS is not a blockchain. It is an institutional-grade protocol stack with four interlocking planes: Identity & Credential, Token State & Policy, Policy Enforcement, and Interoperability. Its defining characteristic is that compliance is embedded in the token, not bolted on externally — making it the first protocol stack designed from the ground up for regulated financial markets.",
   },
 
   "tokenisation-mechanics": {

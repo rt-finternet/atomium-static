@@ -72,6 +72,7 @@ export const INTERACTIVE_TOOLS: ToolItem[] = [
   { slug: "sn-value-calculator", title: "SN Value Calculator", subtitle: "Structured Notes specific value and distribution analysis", icon: "chart" },
   { slug: "migration-roadmap", title: "Migration Roadmap", subtitle: "Three-phase journey from proxy mode to full convergence", icon: "map" },
   { slug: "distributor-portal", title: "Distributor Portal", subtitle: "Prototype: how private banks interact with EuroclearN", icon: "layout" },
+  { slug: "credential-simulator", title: "Credential Issuance Simulator", subtitle: "Watch all 6 Verifiable Credentials being issued step-by-step for any participant type", icon: "shield" },
 ];
 
 export const GLOSSARY_TERMS: { term: string; definition: string }[] = [

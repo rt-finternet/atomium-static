@@ -6,12 +6,14 @@ import ValueCalculator from "@/components/tools/ValueCalculator";
 import SNValueCalculator from "@/components/tools/SNValueCalculator";
 import MigrationRoadmap from "@/components/tools/MigrationRoadmap";
 import DistributorPortal from "@/components/tools/DistributorPortal";
+import CredentialSimulator from "@/components/tools/CredentialSimulator";
 
 const toolComponents: Record<string, React.ComponentType> = {
   "value-calculator": ValueCalculator,
   "sn-value-calculator": SNValueCalculator,
   "migration-roadmap": MigrationRoadmap,
   "distributor-portal": DistributorPortal,
+  "credential-simulator": CredentialSimulator,
 };
 
 export default function ToolPage() {
