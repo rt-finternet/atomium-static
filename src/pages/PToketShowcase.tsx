@@ -1,6 +1,6 @@
 import PortalLayout from "@/components/PortalLayout";
 import { Link } from "wouter";
-import { ArrowRight, TrendingUp, Layers, DollarSign, Clock, Users, BarChart3 } from "lucide-react";
+import { ArrowRight, TrendingUp, Layers, DollarSign, Clock, Users, BarChart3, Shield, Lock, Zap } from "lucide-react";
 import PToketFlowDiagram from "@/components/PToketFlowDiagram";
 
 const COMPARISON_ROWS = [
@@ -231,6 +231,71 @@ export default function PToketShowcase() {
                 <p className="text-sm text-muted-foreground font-sans">{p.description}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Depository-Level Integrity: New Section */}
+      <section className="py-12">
+        <div className="container max-w-4xl">
+          <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-2 ec-section-header">Security Integrity at the Depository Level</h2>
+          <p className="text-muted-foreground font-sans mb-6 text-sm">
+            The most important distinction between a P-Toket and a fund: the portfolio's integrity is guaranteed by the depository itself — not a fund manager, not an index provider, not a third-party administrator.
+          </p>
+          <div className="grid sm:grid-cols-3 gap-4 mb-6">
+            <div className="brand-card p-5">
+              <Shield className="w-6 h-6 text-[#002FA7] mb-3" />
+              <h3 className="text-sm font-bold text-foreground font-sans mb-2">Depository Guarantee</h3>
+              <p className="text-xs text-muted-foreground font-sans leading-relaxed">
+                Every P-Toket composition is verified and maintained by Euroclear at the custody layer. The depository is the source of truth — not a fund manager's spreadsheet.
+              </p>
+            </div>
+            <div className="brand-card p-5">
+              <TrendingUp className="w-6 h-6 text-[#CC3333] mb-3" />
+              <h3 className="text-sm font-bold text-foreground font-sans mb-2">Marginal Revenue</h3>
+              <p className="text-xs text-muted-foreground font-sans leading-relaxed">
+                Each underlying BAT is a separate custody position generating fees. A P-Toket with 50 positions generates 50x the custody revenue of a single ETF unit — at near-zero marginal cost.
+              </p>
+            </div>
+            <div className="brand-card p-5">
+              <Lock className="w-6 h-6 text-[#16A34A] mb-3" />
+              <h3 className="text-sm font-bold text-foreground font-sans mb-2">Investor Trust</h3>
+              <p className="text-xs text-muted-foreground font-sans leading-relaxed">
+                Investors see their exact holdings in real-time, with each position backed by Euroclear's settlement guarantee. No NAV lag. No counterparty risk to a fund manager.
+              </p>
+            </div>
+          </div>
+
+          {/* The UNITS Open Standard Box */}
+          <div className="brand-card p-6 border-l-4 border-l-[#002FA7] mb-6">
+            <div className="flex items-start gap-3">
+              <Zap className="w-5 h-5 text-[#002FA7] mt-0.5 shrink-0" />
+              <div>
+                <h3 className="text-sm font-bold text-foreground font-sans mb-2">UNITS Protocol: An Open Standard</h3>
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-3">
+                  The UNITS Protocol is open-source. Any Financial Market Infrastructure — DTCC, Clearstream, SIX, or an emerging-market CSD — can implement their own version of P-Tokets on the same standard. This is not a proprietary Euroclear product; it is a first-mover advantage on an open infrastructure layer.
+                </p>
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed">
+                  Euroclear's advantage is not exclusivity — it is scale, regulatory trust, and the EUR 56T+ in assets already under custody. The depository that moves first captures the institutional investor base before interoperability makes switching costless.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Live Wallet Demo CTA */}
+          <div className="featured-card p-6 flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <p className="text-sm font-bold text-foreground font-sans">See It Live: EuroclearWallet Demo</p>
+              <p className="text-xs text-muted-foreground font-sans mt-1">
+                Watch real-time coupon accrual per second, VC credential verification, and depository-level portfolio integrity in action.
+              </p>
+            </div>
+            <Link href="/wallet-demo">
+              <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full ec-red-gradient text-white font-sans font-medium text-sm hover:opacity-90 transition-opacity shadow-sm whitespace-nowrap">
+                Open Wallet Demo
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>
