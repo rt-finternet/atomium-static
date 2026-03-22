@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 export interface PinUser {
   email: string;
@@ -7,15 +7,63 @@ export interface PinUser {
 }
 
 export function usePinAuth() {
-  const logout = useCallback(() => {
-    // No-op in static version
+  const [user, setUser] = useState<PinUser | null | undefined>(undefined);
+  const [loading, setLoading] = useState(true);
+
+  const fetchUser = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/me", { credentials: "include" });
+      const data = await res.json();
+      setUser(data.user || null);
+    } catch {
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchUser();
+  }, [fetchUser]);
+
+  const logout = useCallback(async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+    } catch {
+      // ignore
+    }
+    setUser(null);
   }, []);
 
   return {
-    user: null as PinUser | null | undefined,
-    loading: false,
-    isAuthenticated: false,
+    user,
+    loading,
+    isAuthenticated: !!user,
     logout,
-    refetch: () => Promise.resolve(),
+    refetch: fetchUser,
   };
+}
+
+export async function requestPin(email: string, name?: string, organization?: string) {
+  const res = await fetch("/api/auth/request-pin", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ email, name, organization }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Failed to send PIN");
+  return data;
+}
+
+export async function verifyPin(email: string, pin: string) {
+  const res = await fetch("/api/auth/verify-pin", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ email, pin }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Failed to verify PIN");
+  return data;
 }
