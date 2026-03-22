@@ -17,6 +17,7 @@ export default function Login() {
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
   const [pin, setPin] = useState("");
+  const [pinToken, setPinToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -25,7 +26,8 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      await requestPin(email, name || undefined, organization || undefined);
+      const result = await requestPin(email, name || undefined, organization || undefined);
+      setPinToken(result.pinToken || "");
       setStep("pin");
     } catch (err: any) {
       setError(err.message || "Failed to send PIN. Please try again.");
@@ -39,7 +41,7 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      await verifyPin(email, pin);
+      await verifyPin(email, pin, pinToken);
       setStep("success");
       await refetch();
       setTimeout(() => setLocation("/"), 1500);

@@ -44,7 +44,7 @@ export function usePinAuth() {
   };
 }
 
-export async function requestPin(email: string, name?: string, organization?: string) {
+export async function requestPin(email: string, name?: string, organization?: string): Promise<{ pinToken: string }> {
   const res = await fetch("/api/auth/request-pin", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -53,15 +53,16 @@ export async function requestPin(email: string, name?: string, organization?: st
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Failed to send PIN");
-  return data;
+  // Return the pinToken so the Login page can store it and send it back during verify
+  return { pinToken: data.pinToken };
 }
 
-export async function verifyPin(email: string, pin: string) {
+export async function verifyPin(email: string, pin: string, pinToken?: string) {
   const res = await fetch("/api/auth/verify-pin", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
-    body: JSON.stringify({ email, pin }),
+    body: JSON.stringify({ email, pin, pinToken }),
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Failed to verify PIN");

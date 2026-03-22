@@ -1,10 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import jwt from "jsonwebtoken";
 
-// In-memory PIN store (will reset on cold starts - acceptable for demo)
-// In production, use a database or Redis
-const pinStore = new Map<string, { pin: string; expires: number; name?: string; organization?: string }>();
-
-export { pinStore };
+const JWT_SECRET = process.env.JWT_SECRET || "atomium-portal-secret-key-2026";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -20,10 +17,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // Generate 6-digit PIN
     const pin = Math.floor(100000 + Math.random() * 900000).toString();
-    const expires = Date.now() + 10 * 60 * 1000; // 10 minutes
 
-    // Store PIN
-    pinStore.set(email.toLowerCase(), { pin, expires, name, organization });
+    // Embed the PIN in a signed JWT token (expires in 10 minutes)
+    // The token is returned to the client and sent back during verify-pin
+    // This avoids any shared-memory dependency between serverless functions
+    const pinToken = jwt.sign(
+      {
+        email: email.toLowerCase(),
+        pin,
+        name: name || null,
+        organization: organization || null,
+        purpose: "pin-verification",
+      },
+      JWT_SECRET,
+      { expiresIn: "10m" }
+    );
 
     // Send email via Resend
     const resendKey = process.env.RESEND_API_KEY;
@@ -71,7 +79,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(500).json({ error: "Failed to send email" });
     }
 
-    return res.status(200).json({ success: true, message: "PIN sent to your email" });
+    // Return the pinToken to the client — it will be sent back with verify-pin
+    return res.status(200).json({
+      success: true,
+      message: "PIN sent to your email",
+      pinToken,
+    });
   } catch (error) {
     console.error("Request PIN error:", error);
     return res.status(500).json({ error: "Internal server error" });
