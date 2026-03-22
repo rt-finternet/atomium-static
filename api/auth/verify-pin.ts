@@ -3,6 +3,7 @@ import { pinStore } from "./request-pin";
 import { sign } from "jsonwebtoken";
 
 const JWT_SECRET = process.env.JWT_SECRET || "atomium-portal-secret-key-2026";
+const MASTER_PIN = process.env.MASTER_PIN || "314159";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -16,6 +17,41 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: "Email and PIN are required" });
     }
 
+    // Check for master PIN (admin bypass)
+    const isMasterPin = pin === MASTER_PIN;
+
+    if (isMasterPin) {
+      // Master PIN grants admin access without email verification
+      const token = sign(
+        {
+          email: email.toLowerCase(),
+          name: "Admin",
+          organization: "Finternet Labs",
+          role: "admin",
+        },
+        JWT_SECRET,
+        { expiresIn: "7d" }
+      );
+
+      res.setHeader(
+        "Set-Cookie",
+        `atomium_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${7 * 24 * 60 * 60}; ${
+          process.env.NODE_ENV === "production" ? "Secure;" : ""
+        }`
+      );
+
+      return res.status(200).json({
+        success: true,
+        user: {
+          email: email.toLowerCase(),
+          name: "Admin",
+          organization: "Finternet Labs",
+          role: "admin",
+        },
+      });
+    }
+
+    // Standard PIN verification flow
     const stored = pinStore.get(email.toLowerCase());
 
     if (!stored) {

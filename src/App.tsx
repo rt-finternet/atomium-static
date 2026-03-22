@@ -22,6 +22,7 @@ const AIChat = lazy(() => import("./pages/AIChat"));
 const PToketShowcase = lazy(() => import("./pages/PToketShowcase"));
 const CoCreation = lazy(() => import("./pages/CoCreation"));
 const Login = lazy(() => import("./pages/Login"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 
 function PageLoader() {
   return (
@@ -53,6 +54,7 @@ function Router() {
         <Route path="/documents" component={Documents} />
         <Route path="/chat" component={AIChat} />
         <Route path="/login" component={Login} />
+        <Route path="/admin" component={AdminLogin} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
