@@ -4,6 +4,8 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { AuthProvider } from "./contexts/AuthContext";
+import AuthGate from "./components/AuthGate";
 import Home from "./pages/Home";
 import { lazy, Suspense } from "react";
 
@@ -35,26 +37,65 @@ function PageLoader() {
   );
 }
 
+function ProtectedRoute({ component: Component }: { component: React.ComponentType<any> }) {
+  return (
+    <AuthGate>
+      <Component />
+    </AuthGate>
+  );
+}
+
 function Router() {
   return (
     <Suspense fallback={<PageLoader />}>
       <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/executive-summary" component={ExecutiveSummary} />
-        <Route path="/proof-of-value" component={ProofOfValue} />
-        <Route path="/p-toket" component={PToketShowcase} />
-        <Route path="/deep-dives" component={DeepDiveIndex} />
-        <Route path="/deep-dives/:slug" component={DeepDive} />
-        <Route path="/workflows" component={WorkflowIndex} />
-        <Route path="/workflows/:slug" component={WorkflowPage} />
-        <Route path="/tools" component={ToolIndex} />
-        <Route path="/tools/:slug" component={ToolPage} />
-        <Route path="/glossary" component={Glossary} />
-        <Route path="/co-creation" component={CoCreation} />
-        <Route path="/documents" component={Documents} />
-        <Route path="/chat" component={AIChat} />
+        {/* Public routes - login pages */}
         <Route path="/login" component={Login} />
         <Route path="/admin" component={AdminLogin} />
+
+        {/* Protected routes - all content requires authentication */}
+        <Route path="/">
+          {() => <ProtectedRoute component={Home} />}
+        </Route>
+        <Route path="/executive-summary">
+          {() => <ProtectedRoute component={ExecutiveSummary} />}
+        </Route>
+        <Route path="/proof-of-value">
+          {() => <ProtectedRoute component={ProofOfValue} />}
+        </Route>
+        <Route path="/p-toket">
+          {() => <ProtectedRoute component={PToketShowcase} />}
+        </Route>
+        <Route path="/deep-dives">
+          {() => <ProtectedRoute component={DeepDiveIndex} />}
+        </Route>
+        <Route path="/deep-dives/:slug">
+          {() => <ProtectedRoute component={DeepDive} />}
+        </Route>
+        <Route path="/workflows">
+          {() => <ProtectedRoute component={WorkflowIndex} />}
+        </Route>
+        <Route path="/workflows/:slug">
+          {() => <ProtectedRoute component={WorkflowPage} />}
+        </Route>
+        <Route path="/tools">
+          {() => <ProtectedRoute component={ToolIndex} />}
+        </Route>
+        <Route path="/tools/:slug">
+          {() => <ProtectedRoute component={ToolPage} />}
+        </Route>
+        <Route path="/glossary">
+          {() => <ProtectedRoute component={Glossary} />}
+        </Route>
+        <Route path="/co-creation">
+          {() => <ProtectedRoute component={CoCreation} />}
+        </Route>
+        <Route path="/documents">
+          {() => <ProtectedRoute component={Documents} />}
+        </Route>
+        <Route path="/chat">
+          {() => <ProtectedRoute component={AIChat} />}
+        </Route>
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
@@ -66,10 +107,12 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+        <AuthProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </AuthProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
